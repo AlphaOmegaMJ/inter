@@ -17,7 +17,17 @@ def add_cache_headers(response):
     return response
 
 # Handle cloud vs local deployment
-IS_CLOUD = 'RENDER' in os.environ or 'HEROKU' in os.environ or 'RAILWAY' in os.environ or 'SPACE_ID' in os.environ
+IS_CLOUD = any(
+    key in os.environ
+    for key in (
+        'RENDER',
+        'HEROKU',
+        'RAILWAY',
+        'SPACE_ID',
+        'KOYEB_APP_NAME',
+        'KOYEB_PUBLIC_DOMAIN',
+    )
+)
 
 # Database setup - use cloud-friendly path if deployed
 if IS_CLOUD:
