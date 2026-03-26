@@ -17,7 +17,7 @@ def add_cache_headers(response):
     return response
 
 # Handle cloud vs local deployment
-IS_CLOUD = 'RENDER' in os.environ or 'HEROKU' in os.environ or 'RAILWAY' in os.environ
+IS_CLOUD = 'RENDER' in os.environ or 'HEROKU' in os.environ or 'RAILWAY' in os.environ or 'SPACE_ID' in os.environ
 
 # Database setup - use cloud-friendly path if deployed
 if IS_CLOUD:
@@ -391,3 +391,9 @@ if __name__ == '__main__' and not IS_CLOUD:
             time.sleep(1)
     except (KeyboardInterrupt, SystemExit):
         pass
+
+else:
+    # Cloud deployment (Heroku, Render, Railway, Hugging Face, etc.)
+    if IS_CLOUD:
+        port = int(os.environ.get('PORT', 5000))
+        app.run(debug=False, host='0.0.0.0', port=port)
