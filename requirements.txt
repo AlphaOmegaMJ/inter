@@ -1,0 +1,4 @@
+flask>=3.0
+gunicorn>=21.0
+Werkzeug>=2.3
+Jinja2>=3.1
